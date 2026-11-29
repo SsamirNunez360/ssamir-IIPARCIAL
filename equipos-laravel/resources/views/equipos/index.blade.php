@@ -30,6 +30,15 @@
                     <td>{{ ucfirst($equipo->estado) }}</td>
                     <td>
                         <a href="{{ route('equipos.edit', $equipo->id) }}">Editar</a>
+
+                        <form action="{{ route('equipos.destroy', $equipo->id) }}"
+                              method="POST"
+                              class="inline"
+                              onsubmit="return confirm('¿Está seguro de eliminar el equipo {{ $equipo->codigo }}?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" style="margin-top:0; margin-left:0.5rem;">Eliminar</button>
+                        </form>
                     </td>
                 </tr>
             @empty
