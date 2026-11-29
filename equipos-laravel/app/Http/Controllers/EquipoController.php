@@ -35,4 +35,29 @@ class EquipoController extends Controller
             ->route('equipos.index')
             ->with('exito', 'Equipo registrado correctamente.');
     }
+
+    public function edit(int $id)
+    {
+        $equipo = Equipo::findOrFail($id);
+        return view('equipos.edit', compact('equipo'));
+    }
+
+    public function update(Request $request, int $id)
+    {
+        $equipo = Equipo::findOrFail($id);
+
+        $datos = $request->validate([
+            'codigo' => ['required', 'string', 'max:30', Rule::unique('equipos', 'codigo')->ignore($equipo->id)],
+            'nombre' => ['required', 'string', 'max:100'],
+            'marca' => ['required', 'string', 'max:80'],
+            'fecha_adquisicion' => ['required', 'date', 'before_or_equal:today'],
+            'estado' => ['required', Rule::in(['disponible', 'asignado', 'mantenimiento'])],
+        ]);
+
+        $equipo->update($datos);
+
+        return redirect()
+            ->route('equipos.index')
+            ->with('exito', 'Equipo actualizado correctamente.');
+    }
 }
