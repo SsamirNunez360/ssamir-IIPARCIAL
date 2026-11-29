@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -9,6 +10,8 @@ Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 
 Route::middleware('auth')->group(function () {
-    Route::view('/inicio', 'inicio')->name('inicio');
+    Route::get('/inicio', fn () => redirect()->route('equipos.index'))->name('inicio');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::get('/equipos', [EquipoController::class, 'index'])->name('equipos.index');
 });
