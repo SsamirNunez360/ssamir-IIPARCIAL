@@ -5,6 +5,8 @@
 @section('content')
     <h1>Equipos Informáticos</h1>
 
+    <p><a href="{{ route('equipos.create') }}">+ Registrar nuevo equipo</a></p>
+
     <table>
         <thead>
             <tr>
